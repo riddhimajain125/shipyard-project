@@ -1,10 +1,11 @@
 
 interface SpecificationsProps {
   productId: string;
+  productCategory: string;
 }
 
 export default function Specifications({
-  productId,
+  productId,productCategory,
 }: SpecificationsProps) {
   return (
     <section className="specifications-section">
@@ -17,13 +18,9 @@ export default function Specifications({
 
       <div className="specification-row">
         <strong>Category</strong>
-        <span>General merchandise</span>
+        <span>{productCategory}</span>
       </div>
 
-      <div className="specification-row">
-        <strong>Availability</strong>
-        <span>Listed in ShipYard catalog</span>
-      </div>
     </section>
   );
 }
