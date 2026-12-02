@@ -4,7 +4,6 @@ import { getProduct, products } from "../../data/products";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 const Specifications = dynamic(
   () => import("./Specifications"),
   {
@@ -42,7 +41,7 @@ export function generateStaticParams() {
   }));
 }
 
-async function ProductDetailsContent({ params }: ProductPageProps) {
+export default async function ProductDetails({ params }: ProductPageProps) {
   const { id } = await params;
 
   const product = getProduct(id);
@@ -82,15 +81,11 @@ async function ProductDetailsContent({ params }: ProductPageProps) {
           <h2>₹{product.price.toLocaleString("en-IN")}</h2>
         </div>
       </div>
-      <Specifications productId={product.id} />
+      <Specifications 
+        productId={product.id}
+        productCategory={product.category} 
+      />
     </main>
   );
 }
 
-export default function ProductDetails({ params }: ProductPageProps) {
-  return (
-    <Suspense fallback={<p>Loading product...</p>}>
-      <ProductDetailsContent params={params} />
-    </Suspense>
-  );
-}
